@@ -1,0 +1,93 @@
+// 1. IMPORTACIONES BASE (No tocar)
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/maps";
+@import "../node_modules/bootstrap/scss/mixins";
+
+// 2. TUS VARIABLES
+$color-primario: #e63946;    
+$color-secundario: #1a1a1a;  
+
+// 3. EL NUEVO BODY (Este es el que reemplaza al anterior)
+body {
+  background: radial-gradient(circle at 50% 50%, #2a2a2a 0%, $gray-900 100%);
+  background-attachment: fixed; 
+  color: $white;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  position: relative;
+
+  // El efecto de malla tecnológica
+  &::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(rgba($color-primario, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($color-primario, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// 4. IMPORTAR RESTO DE BOOTSTRAP
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// 5. NESTING DE CARDS (Con efecto de cristal)
+.card {
+  background-color: rgba($color-secundario, 0.8) !important;
+  backdrop-filter: blur(10px); // Esto da el efecto moderno de cristal
+  border: 1px solid rgba($white, 0.1) !important;
+  transition: all 0.3s ease;
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+
+    .card-title {
+      color: $color-primario;
+      font-weight: 900;
+    }
+
+    .btn-primary {
+      background-color: $color-primario;
+      border: none;
+      margin-top: auto;
+
+      &:hover {
+        background-color: darken($color-primario, 15%);
+        box-shadow: 0 0 20px rgba($color-primario, 0.4);
+      }
+    }
+  }
+
+  &:hover {
+    transform: translateY(-10px);
+    border-color: $color-primario !important;
+  }
+}
+// Nesting para el Footer
+footer {
+  border-top: 1px solid rgba($white, 0.1) !important; // Una línea sutil
+  
+  // Anidamos el texto y los links
+  span {
+    color: $gray-400 !important; // Esto hace que el copyright se vea
+  }
+
+  .nav {
+    .nav-item, li {
+      a {
+        color: $color-primario !important; // Tus redes sociales en rojo
+        transition: 0.3s;
+
+        &:hover {
+          color: $white !important; // Brillo blanco al pasar el mouse
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+}
